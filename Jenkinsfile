@@ -10,25 +10,29 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Build started'
+                echo 'Building Docker image'
+                sh 'docker build -t jenkins-multibranch-demo .'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
+                echo 'Testing Docker image'
+                sh 'docker image inspect jenkins-multibranch-demo'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging application'
+                echo 'Docker image packaged successfully'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deployment stage completed'
+                echo 'Deploying Docker container'
+                sh 'docker rm -f jenkins-demo || true'
+                sh 'docker run -d --name jenkins-demo -p 8080:80 jenkins-multibranch-demo'
             }
         }
     }
