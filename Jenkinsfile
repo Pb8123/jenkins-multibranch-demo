@@ -32,7 +32,7 @@ pipeline {
             steps {
                 echo 'Deploying Docker container'
                 sh 'docker rm -f jenkins-demo || true'
-                sh 'docker run -d --name jenkins-demo -p 8080:80 jenkins-multibranch-demo'
+                sh 'docker run -d --name jenkins-demo -p 8081:80 jenkins-multibranch-demo'
             }
         }
     }
